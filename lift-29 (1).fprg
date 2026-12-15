@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="lift-29"/>
+        <attribute name="authors" value="Xolmirzayev-Maxmudjo"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-15 08:25:43 PM"/>
+        <attribute name="created" value="WG9sbWlyemF5ZXYtTWF4bXVkam87UEMtMTA7MjAyNi0xMi0xMTsiMDM6Mjg6NTEgIjszNTU0"/>
+        <attribute name="edited" value="WG9sbWlyemF5ZXYtTWF4bXVkam87UEMtMTA7MjAyNi0xMi0xMTsiMDM6NTA6MTQgIjsxOzM2NTY="/>
+        <attribute name="edited" value="0JwzMTM7TUFYTVVESk9OOzIwMjYtMTItMTU7MDg6MjU6NDMgUE07MjszMjg4"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <output expression="&quot;&#1101;&#1090;&#1072;&#1078;&#1077;&#1081; &#1074; &#1076;&#1086;&#1084;&#1077;&quot;" newline="True"/>
+            <declare name="flat" type="Integer" array="False" size=""/>
+            <input variable="flat"/>
+            <while expression="flat &lt; 2 or flat &gt; 25">
+                <output expression="&quot;&#1069;&#1090;&#1072;&#1078;&#1077;&#1081; &#1076;&#1086;&#1083;&#1078;&#1085;&#1086; &#1073;&#1099;&#1090;&#1100; &#1086;&#1090; 2 &#1076;&#1086; 25&quot;" newline="True"/>
+                <input variable="flat"/>
+            </while>
+            <declare name="tekushiy" type="Integer" array="False" size=""/>
+            <assign variable="tekushiy" expression="1"/>
+            <declare name="up, down, path" type="Integer" array="False" size=""/>
+            <assign variable="up" expression="0"/>
+            <assign variable="down" expression="0"/>
+            <assign variable="path" expression="0"/>
+            <output expression="&quot;&#1085;&#1072; &#1082;&#1072;&#1082;&#1086;&#1081; &#1101;&#1090;&#1072;&#1078;&quot;" newline="True"/>
+            <declare name="nakakoy" type="Integer" array="False" size=""/>
+            <input variable="nakakoy"/>
+            <while expression="nakakoy != 0">
+                <if expression="nakakoy &lt; 1 or nakakoy &gt; flat">
+                    <then>
+                        <output expression="&quot;&#1053;&#1077;&#1090; &#1090;&#1072;&#1082;&#1086;&#1075;&#1086; &#1101;&#1090;&#1072;&#1078;&#1072;&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="nakakoy &gt; tekushiy">
+                            <then>
+                                <output expression="&quot;&#1045;&#1076;&#1077;&#1084; &#1074;&#1074;&#1077;&#1088;&#1093; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; nakakoy" newline="True"/>
+                                <assign variable="up" expression="up + 1"/>
+                                <assign variable="path" expression="path + (nakakoy - tekushiy)"/>
+                                <assign variable="tekushiy" expression="nakakoy"/>
+                            </then>
+                            <else>
+                                <if expression="nakakoy &lt; tekushiy">
+                                    <then>
+                                        <output expression="&quot;&#1045;&#1076;&#1077;&#1084; &#1074;&#1085;&#1080;&#1079; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078; &quot; &amp; nakakoy" newline="True"/>
+                                        <assign variable="down" expression="down + 1"/>
+                                        <assign variable="path" expression="path + (tekushiy - nakakoy)"/>
+                                        <assign variable="tekushiy" expression="nakakoy"/>
+                                    </then>
+                                    <else>
+                                        <output expression="&quot;&#1042;&#1099; &#1091;&#1078;&#1077; &#1085;&#1072; &#1101;&#1090;&#1072;&#1078;&#1077; &quot; &amp; nakakoy" newline="True"/>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <input variable="nakakoy"/>
+            </while>
+            <output expression="&quot;&#1055;&#1086;&#1077;&#1079;&#1076;&#1086;&#1082;: &quot; &amp; (up + down) &amp; &quot; (&#1074;&#1074;&#1077;&#1088;&#1093; &quot; &amp; up &amp; &quot;, &#1074;&#1085;&#1080;&#1079; &quot; &amp; down &amp; &quot;)&quot;" newline="True"/>
+            <output expression="&quot;&#1055;&#1088;&#1086;&#1081;&#1076;&#1077;&#1085;&#1086; &#1101;&#1090;&#1072;&#1078;&#1077;&#1081;: &quot; &amp; path" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
